@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rsl-tool"
+version = "0.1.0"
+description = "Ferramenta local-first de apoio à revisão sistemática da literatura (PRISMA 2020)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Contribuidores do rsl-tool" }]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy>=2",
+    "bibtexparser<2",
+    "rispy",
+    "rapidfuzz",
+    "numpy",
+    "python-multipart",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+
+[project.scripts]
+rsl = "rsl.cli:main"
+
+[tool.setuptools]
+packages = ["rsl"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+rsl = ["web/*", "seed/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: testes de desempenho (rodam por padrão)"]

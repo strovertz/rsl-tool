@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>rsl·tool</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* aplica o tema antes do primeiro desenho, para não piscar */
+    try { if (localStorage.getItem('rsl.tema') === 'escuro') document.documentElement.dataset.theme = 'escuro'; } catch (e) {}
+  </script>
+</head>
+<body>
+  <button type="button" class="skip" id="skip">Pular para o conteúdo</button>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/" aria-label="rsl·tool — visão geral">rsl<span aria-hidden="true">·</span>tool</a>
+      <nav aria-label="Seções">
+        <ul class="nav" id="nav"></ul>
+      </nav>
+      <div class="side-foot">
+        <label class="side-label" for="revisor">Revisor</label>
+        <input id="revisor" class="side-input" type="text" autocomplete="off" spellcheck="false" placeholder="nome">
+        <button type="button" class="theme-toggle" id="tema" aria-pressed="false">Tema escuro</button>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Esta interface precisa de JavaScript habilitado.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>

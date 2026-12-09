@@ -1,0 +1,502 @@
+{
+  "titulo": "Detecção Explicável de Ameaças Zero-Day via Observabilidade Passiva — Revisão Sistemática da Literatura",
+  "objetivo": "Identificar e caracterizar abordagens que detectam ataques ou comportamento malicioso em hosts (máquinas, VMs, contêineres) a partir de telemetria de consumo de recursos (CPU, memória, I/O), as técnicas de detecção e avaliação empregadas, o grau de explicabilidade dos alertas e as limitações relatadas — base para estender a metodologia Tricorder/TriAD à segurança cibernética (mestrado ICMC/USP; guias: Kitchenham & Charters 2007 e PRISMA 2020).",
+  "rqs": [
+    {
+      "id": "RQ1",
+      "texto": "Que abordagens detectam ataques ou comportamento malicioso em hosts (máquinas, VMs, contêineres) usando telemetria de consumo de recursos (CPU, memória, I/O)?"
+    },
+    {
+      "id": "RQ2",
+      "texto": "Que técnicas de detecção são usadas (supervisionadas, não supervisionadas, one-class, aprendizado sobre comportamento benigno) e como são avaliadas (métricas, datasets, ataques)?"
+    },
+    {
+      "id": "RQ3",
+      "texto": "Que trabalhos explicam o alerta (xAI), apontando a métrica ou o recurso físico que desviou?"
+    },
+    {
+      "id": "RQ4",
+      "texto": "Quais limitações são relatadas: evasão, concept drift, overhead, dependência de plataforma (kernel, hardware, nuvem)?"
+    }
+  ],
+  "picoc": {
+    "populacao": "Hosts, máquinas virtuais, contêineres, processos, servidores",
+    "intervencao": "Detecção de ataques/anomalias por telemetria de consumo de recursos",
+    "comparacao": "EDR/XDR, eBPF, contadores de hardware (HPC/TDT), NDR (não entra na string)",
+    "resultado": "Taxa de detecção, falsos positivos, latência, overhead, explicabilidade",
+    "contexto": "Segurança; ameaças zero-day/desconhecidas"
+  },
+  "bases": [
+    {
+      "nome": "Scopus",
+      "status": "executada",
+      "observacao": "Base de calibração da string"
+    },
+    {
+      "nome": "IEEE Xplore",
+      "status": "pendente",
+      "observacao": "Tradução da string a fazer"
+    },
+    {
+      "nome": "ACM Digital Library",
+      "status": "pendente",
+      "observacao": "Tradução da string a fazer"
+    },
+    {
+      "nome": "Web of Science",
+      "status": "pendente",
+      "observacao": "Requer acesso CAFe"
+    },
+    {
+      "nome": "Google Scholar",
+      "status": "snowballing",
+      "observacao": "Apenas snowballing"
+    }
+  ],
+  "string_scopus": {
+    "executado_em": "2026-12-08",
+    "resultados": 596,
+    "string": "TITLE-ABS-KEY ( ( \"intrusion detection\" OR \"malware detection\" OR \"attack detection\" OR \"threat detection\" OR \"ransomware detection\" OR \"zero-day\" OR \"unknown attack*\" OR \"anomaly-based detection\" ) AND ( ( resource* W/3 ( metric* OR profil* OR pattern* OR telemetry OR monitor* ) ) OR ( ( cpu OR memory OR \"disk i/o\" OR \"system performance\" ) W/3 ( usage OR utili?ation OR consumption OR metric* OR pattern* ) ) OR \"host telemetry\" OR \"system telemetry\" ) ) AND NOT TITLE ( manet OR \"ad hoc\" OR \"sensor network*\" OR wsn* OR \"delay tolerant\" OR vehicular OR \"in-vehicle\" OR \"CAN bus\" OR blockchain OR \"block chain\" OR \"smart contract*\" OR sdn OR \"software-defined\" OR routing OR \"game theor*\" OR iot OR \"internet of things\" OR iiot OR iomt OR 5g OR 6g OR \"o-ran\" OR mqtt OR \"industrial control\" OR \"smart grid\" OR \"network intrusion\" OR \"network traffic\" OR \"smart city\" OR overhead OR snort OR energy OR \"resource-constrained\" OR \"string matching\" OR \"pattern matching\" ) AND SUBJAREA ( COMP ) AND ( DOCTYPE ( ar ) OR DOCTYPE ( cp ) ) AND PUBYEAR > 2014 AND ( LANGUAGE ( english ) OR LANGUAGE ( portuguese ) )"
+  },
+  "justificativa_exclusoes_titulo": "O escopo é telemetria de hosts de propósito geral; redes ad hoc/sensores, veículos, IoT embarcado, smart grid e controle industrial usam \"consumo de recursos\" no sentido de bateria/banda ou do custo do próprio detector, não como sinal de detecção.",
+  "criterios_inclusao": [
+    {
+      "codigo": "IC1",
+      "texto": "Estudo primário que propõe ou avalia detecção de ataques, malware ou intrusões em hosts, VMs ou contêineres usando telemetria de consumo de recursos (CPU, memória, I/O, disco) como sinal de entrada principal."
+    },
+    {
+      "codigo": "IC2",
+      "texto": "Apresenta avaliação empírica (experimento, estudo de caso ou simulação com dados)."
+    },
+    {
+      "codigo": "IC3",
+      "texto": "Publicado em periódico ou conferência com revisão por pares, 2015–2026, em inglês ou português."
+    }
+  ],
+  "criterios_exclusao": [
+    {
+      "codigo": "EC1",
+      "texto": "\"Consumo de recursos\" refere-se apenas ao custo/overhead do próprio detector.",
+      "pendente": false
+    },
+    {
+      "codigo": "EC2",
+      "texto": "Detecção baseada apenas em tráfego de rede (NIDS), sem telemetria do host.",
+      "pendente": false
+    },
+    {
+      "codigo": "EC3",
+      "texto": "Domínio fora do escopo: redes ad hoc/sensores, veicular, IoT embarcado, smart grid, controle industrial.",
+      "pendente": false
+    },
+    {
+      "codigo": "EC4",
+      "texto": "Plataforma móvel (Android/iOS). Decisão pendente com o orientador.",
+      "pendente": true
+    },
+    {
+      "codigo": "EC5",
+      "texto": "Sinal exclusivamente de contadores de hardware (HPC), canal lateral (EM/cache), introspecção de memória via hipervisor, syscalls ou grafos de proveniência → classificar como trabalho relacionado, não estudo primário. Decisão pendente.",
+      "pendente": true
+    },
+    {
+      "codigo": "EC6",
+      "texto": "Estudo secundário (revisão, survey) → não incluído, mas usado para snowballing.",
+      "pendente": false
+    },
+    {
+      "codigo": "EC7",
+      "texto": "Texto completo indisponível.",
+      "pendente": false
+    },
+    {
+      "codigo": "EC8",
+      "texto": "Pôster, resumo estendido ou artigo curto sem avaliação.",
+      "pendente": false
+    },
+    {
+      "codigo": "EC9",
+      "texto": "Versão duplicada ou estendida de outro estudo incluído (manter a mais completa).",
+      "pendente": false
+    }
+  ],
+  "qualidade": {
+    "itens": [
+      {
+        "codigo": "QA1",
+        "texto": "Os objetivos e o problema estão claramente definidos?"
+      },
+      {
+        "codigo": "QA2",
+        "texto": "A coleta de telemetria está descrita (métricas, granularidade, taxa de amostragem)?"
+      },
+      {
+        "codigo": "QA3",
+        "texto": "O comportamento benigno de referência (baseline) está descrito?"
+      },
+      {
+        "codigo": "QA4",
+        "texto": "Os ataques/malwares avaliados e o dataset estão descritos?"
+      },
+      {
+        "codigo": "QA5",
+        "texto": "São reportadas métricas incluindo falsos positivos (FPR, precisão, PR-AUC)?"
+      },
+      {
+        "codigo": "QA6",
+        "texto": "Há comparação com alguma linha de base ou trabalho anterior?"
+      },
+      {
+        "codigo": "QA7",
+        "texto": "O overhead ou a latência de detecção é reportado?"
+      },
+      {
+        "codigo": "QA8",
+        "texto": "Ameaças à validade/limitações são discutidas, e há dados ou código disponíveis?"
+      }
+    ],
+    "pontuacao": {
+      "Sim": 1,
+      "Parcial": 0.5,
+      "Não": 0
+    },
+    "corte": 4,
+    "observacao": "Ponto de corte a definir (sugestão: ≥ 4 de 8)."
+  },
+  "extracao": [
+    {
+      "campo": "Referência completa",
+      "tipo": "texto",
+      "opcoes": [],
+      "rq": ""
+    },
+    {
+      "campo": "Ano, venue, tipo",
+      "tipo": "texto/enum",
+      "opcoes": [
+        "periódico",
+        "conferência"
+      ],
+      "rq": ""
+    },
+    {
+      "campo": "Plataforma alvo",
+      "tipo": "multi-enum",
+      "opcoes": [
+        "Linux",
+        "Windows",
+        "VM",
+        "contêiner",
+        "Kubernetes",
+        "nuvem IaaS"
+      ],
+      "rq": "RQ1"
+    },
+    {
+      "campo": "Granularidade",
+      "tipo": "enum",
+      "opcoes": [
+        "processo",
+        "árvore de processos",
+        "host",
+        "VM",
+        "contêiner"
+      ],
+      "rq": "RQ1"
+    },
+    {
+      "campo": "Mecanismo de coleta",
+      "tipo": "multi-enum",
+      "opcoes": [
+        "/proc ou psutil",
+        "perf",
+        "agente",
+        "eBPF",
+        "hipervisor",
+        "hardware"
+      ],
+      "rq": "RQ1/RQ4"
+    },
+    {
+      "campo": "Nível de invasividade",
+      "tipo": "enum",
+      "opcoes": [
+        "passivo (contadores do SO)",
+        "agente",
+        "kernel",
+        "hardware",
+        "nuvem"
+      ],
+      "rq": "RQ4"
+    },
+    {
+      "campo": "Métricas usadas",
+      "tipo": "multi-enum + texto",
+      "opcoes": [
+        "CPU",
+        "memória RSS",
+        "I/O ops",
+        "I/O bytes",
+        "disco",
+        "rede do host",
+        "threads"
+      ],
+      "rq": "RQ1"
+    },
+    {
+      "campo": "Intervalo de amostragem",
+      "tipo": "número (s)",
+      "opcoes": [],
+      "rq": "RQ1",
+      "exemplo": "0,1"
+    },
+    {
+      "campo": "Janelamento",
+      "tipo": "enum + texto",
+      "opcoes": [
+        "lote",
+        "janela deslizante (tamanho/passo)",
+        "streaming"
+      ],
+      "rq": "RQ2"
+    },
+    {
+      "campo": "Paradigma de aprendizado",
+      "tipo": "enum",
+      "opcoes": [
+        "supervisionado",
+        "semi",
+        "não supervisionado",
+        "one-class"
+      ],
+      "rq": "RQ2"
+    },
+    {
+      "campo": "Treino só com benigno?",
+      "tipo": "sim/não",
+      "opcoes": [],
+      "rq": "RQ2"
+    },
+    {
+      "campo": "Algoritmos",
+      "tipo": "multi-texto",
+      "opcoes": [
+        "Isolation Forest",
+        "LOF",
+        "OCSVM",
+        "autoencoder",
+        "CNN",
+        "LSTM"
+      ],
+      "rq": "RQ2"
+    },
+    {
+      "campo": "Tipos de ataque",
+      "tipo": "multi-enum",
+      "opcoes": [
+        "ransomware",
+        "cryptojacking",
+        "fileless",
+        "LOTL",
+        "APT",
+        "DoS",
+        "rootkit",
+        "outro"
+      ],
+      "rq": "RQ2"
+    },
+    {
+      "campo": "Avaliação zero-day",
+      "tipo": "enum",
+      "opcoes": [
+        "nenhuma",
+        "leave-one-attack-out",
+        "ataques não vistos"
+      ],
+      "rq": "RQ2"
+    },
+    {
+      "campo": "Dataset",
+      "tipo": "texto + público?",
+      "opcoes": [],
+      "rq": "RQ2",
+      "exemplo": "RanSMAP"
+    },
+    {
+      "campo": "Métricas de avaliação",
+      "tipo": "multi-enum",
+      "opcoes": [
+        "acurácia",
+        "TPR",
+        "FPR",
+        "F1",
+        "ROC-AUC",
+        "PR-AUC"
+      ],
+      "rq": "RQ2"
+    },
+    {
+      "campo": "Melhores resultados",
+      "tipo": "texto",
+      "opcoes": [],
+      "rq": "RQ2",
+      "exemplo": "TPR 0,97 / FPR 0,02"
+    },
+    {
+      "campo": "Latência de detecção",
+      "tipo": "texto",
+      "opcoes": [],
+      "rq": "RQ2/RQ4"
+    },
+    {
+      "campo": "Explicabilidade",
+      "tipo": "enum",
+      "opcoes": [
+        "nenhuma",
+        "global",
+        "local",
+        "por métrica (causa raiz)"
+      ],
+      "rq": "RQ3"
+    },
+    {
+      "campo": "Método de xAI",
+      "tipo": "multi-texto",
+      "opcoes": [
+        "SHAP",
+        "LIME",
+        "atenção",
+        "regras"
+      ],
+      "rq": "RQ3"
+    },
+    {
+      "campo": "Evasão/adversarial considerada?",
+      "tipo": "sim/não + texto",
+      "opcoes": [],
+      "rq": "RQ4",
+      "exemplo": "throttling, mimetismo"
+    },
+    {
+      "campo": "Concept drift considerado?",
+      "tipo": "sim/não + texto",
+      "opcoes": [],
+      "rq": "RQ4"
+    },
+    {
+      "campo": "Overhead reportado",
+      "tipo": "texto",
+      "opcoes": [],
+      "rq": "RQ4",
+      "exemplo": "% CPU, memória"
+    },
+    {
+      "campo": "Dependências de plataforma",
+      "tipo": "texto",
+      "opcoes": [],
+      "rq": "RQ4",
+      "exemplo": "versão de kernel, CPU específica, nuvem"
+    },
+    {
+      "campo": "Código disponível?",
+      "tipo": "sim/não + URL",
+      "opcoes": [],
+      "rq": "QA8"
+    },
+    {
+      "campo": "Limitações declaradas",
+      "tipo": "texto",
+      "opcoes": [],
+      "rq": "RQ4"
+    },
+    {
+      "campo": "Notas do revisor",
+      "tipo": "texto",
+      "opcoes": [],
+      "rq": ""
+    }
+  ],
+  "termos": {
+    "inclusao": [
+      "resource usage",
+      "resource utilization",
+      "CPU",
+      "memory",
+      "I/O",
+      "host",
+      "process",
+      "virtual machine",
+      "container",
+      "telemetry",
+      "anomaly",
+      "unsupervised",
+      "one-class",
+      "Isolation Forest",
+      "explainable",
+      "SHAP",
+      "ransomware",
+      "cryptojacking",
+      "fileless",
+      "zero-day"
+    ],
+    "exclusao": [
+      "network traffic",
+      "packet",
+      "flow",
+      "NetFlow",
+      "IoT",
+      "sensor",
+      "vehicular",
+      "overhead",
+      "energy consumption",
+      "lightweight IDS",
+      "resource-constrained",
+      "Android",
+      "permission"
+    ]
+  },
+  "controles": [
+    {
+      "codigo": "C1",
+      "referencia": "Diamantopoulos, Natsos, Symeonidis (SANER)",
+      "titulo": "Towards Online Malware Detection Using Process Resource Utilization Metrics",
+      "doi": "",
+      "ano": 2026
+    },
+    {
+      "codigo": "C2",
+      "referencia": "Aloseel, Al-Rubaye, Zolotas, Shaw (IEEE Access, 9)",
+      "titulo": "Attack-Detection Architectural Framework Based on Anomalous Patterns of System Performance and Resource Utilization – Part II",
+      "doi": "",
+      "ano": 2021
+    },
+    {
+      "codigo": "C3",
+      "referencia": "McDole, Abdelsalam, Gupta, Mittal (LNCS 12403)",
+      "titulo": "Analyzing CNN Based Behavioural Malware Detection Techniques on Cloud IaaS",
+      "doi": "",
+      "ano": 2020
+    },
+    {
+      "codigo": "C4",
+      "referencia": "Alagrash, Mohan, Gollapalli, Rrushi (IEEE TPS-ISA)",
+      "titulo": "Machine learning and recognition of user tasks for malware detection",
+      "doi": "",
+      "ano": 2019
+    },
+    {
+      "codigo": "C5",
+      "referencia": "Alagrash, Badih, Rrushi (IEEE DASC/PiCom/CBDCom/CyberSciTech)",
+      "titulo": "Malware Detection via Machine Learning and Recognition of Non Stationary Tasks",
+      "doi": "",
+      "ano": 2020
+    },
+    {
+      "codigo": "C6",
+      "referencia": "Beltran-Lopez, Gil Perez, Nespoli (Cluster Computing, 29)",
+      "titulo": "Towards robust and explainable ransomware detection and attribution with host telemetry datasets",
+      "doi": "",
+      "ano": 2026
+    }
+  ]
+}

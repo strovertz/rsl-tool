@@ -1,0 +1,40 @@
+{
+  "fonte": "Scopus",
+  "versoes": [
+    {
+      "versao": "v1",
+      "string": "Três blocos genéricos (detecção / recurso / host) — texto exato da string não registrado na especificação",
+      "executado_em": null,
+      "resultados": 13281,
+      "observacao": "Três blocos genéricos (detecção / recurso / host)"
+    },
+    {
+      "versao": "v2",
+      "string": "Bloco de segurança obrigatório, proximidade W/2, filtros — texto exato da string não registrado na especificação",
+      "executado_em": null,
+      "resultados": 2453,
+      "observacao": "Bloco de segurança obrigatório, proximidade W/2, filtros"
+    },
+    {
+      "versao": "v3",
+      "string": "v2 + exclusão por título de MANET/WSN/veicular/blockchain/SDN — texto exato da string não registrado na especificação",
+      "executado_em": null,
+      "resultados": 1793,
+      "observacao": "Exclusão por título de MANET/WSN/veicular/blockchain/SDN"
+    },
+    {
+      "versao": "v5",
+      "string": "Recurso como métrica/perfil/padrão (W/3); exclusão de IoT, overhead, energia — texto exato da string não registrado na especificação",
+      "executado_em": null,
+      "resultados": 604,
+      "observacao": "Recurso como métrica/perfil/padrão (W/3); exclusão de IoT, overhead, energia"
+    },
+    {
+      "versao": "final",
+      "string": "TITLE-ABS-KEY ( ( \"intrusion detection\" OR \"malware detection\" OR \"attack detection\" OR \"threat detection\" OR \"ransomware detection\" OR \"zero-day\" OR \"unknown attack*\" OR \"anomaly-based detection\" ) AND ( ( resource* W/3 ( metric* OR profil* OR pattern* OR telemetry OR monitor* ) ) OR ( ( cpu OR memory OR \"disk i/o\" OR \"system performance\" ) W/3 ( usage OR utili?ation OR consumption OR metric* OR pattern* ) ) OR \"host telemetry\" OR \"system telemetry\" ) ) AND NOT TITLE ( manet OR \"ad hoc\" OR \"sensor network*\" OR wsn* OR \"delay tolerant\" OR vehicular OR \"in-vehicle\" OR \"CAN bus\" OR blockchain OR \"block chain\" OR \"smart contract*\" OR sdn OR \"software-defined\" OR routing OR \"game theor*\" OR iot OR \"internet of things\" OR iiot OR iomt OR 5g OR 6g OR \"o-ran\" OR mqtt OR \"industrial control\" OR \"smart grid\" OR \"network intrusion\" OR \"network traffic\" OR \"smart city\" OR overhead OR snort OR energy OR \"resource-constrained\" OR \"string matching\" OR \"pattern matching\" ) AND SUBJAREA ( COMP ) AND ( DOCTYPE ( ar ) OR DOCTYPE ( cp ) ) AND PUBYEAR > 2014 AND ( LANGUAGE ( english ) OR LANGUAGE ( portuguese ) )",
+      "executado_em": "2026-12-08",
+      "resultados": 596,
+      "observacao": "Final, validada: + wsn*, \"smart grid\", \"block chain\". Controles: 6/6 recuperados (teste com AND TITLE(...))."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+PT	AU	TI	SO	DE	AB	DT	PY	DI
+J	Ramos, T; Melo, K	Synthetic WoS record about CPU telemetry	Synthetic Journal	cpu; telemetry	Synthetic "quoted" abstract	Article	2023	10.9999/synth.w1
+J	Melo, K	Second synthetic WoS record	Synthetic Journal			Article	2024	

@@ -1,0 +1,28 @@
+TY  - CONF
+TI  - Towards Online Malware Detection Using Process Resource Utilization Metrics
+AU  - Diamantopoulos, Themistoklis
+AU  - Natsos, Michail
+PY  - 2026
+T2  - SANER (synthetic test record)
+DO  - DOI: 10.9999/synth.c1
+AB  - SYNTHETIC test record.
+KW  - malware
+ER  - 
+
+TY  - JOUR
+TI  - Towards robust and explainable ransomware detection and attribution using host telemetry datasets
+AU  - Beltran-Lopez, Pedro
+AU  - Gil Perez, Manuel
+PY  - 2026
+JO  - Cluster Computing
+AB  - SYNTHETIC test record without DOI (near-identical title).
+ER  - 
+
+TY  - JOUR
+TI  - Process-level resource telemetry for fileless malware detection
+AU  - Rocha, Ana
+PY  - 2024
+JO  - Synthetic Journal
+DO  - 10.9999/synth.a3
+AB  - SYNTHETIC unique record.
+ER  - 
